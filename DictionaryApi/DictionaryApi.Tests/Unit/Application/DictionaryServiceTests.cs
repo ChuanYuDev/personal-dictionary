@@ -43,8 +43,8 @@ public sealed class DictionaryServiceTests
         var dbId = Guid.NewGuid();
         
         var path = DictionaryDbManager.GetDbPath(dbId);
-        byte[] content = [1, 2, 3, 4, 5];
-        await File.WriteAllBytesAsync(path, content, TestContext.Current.CancellationToken);
+        byte[] bytes = [1, 2, 3, 4, 5];
+        await File.WriteAllBytesAsync(path, bytes, TestContext.Current.CancellationToken);
 
         _dictionaryDbManager.CreateBackup(dbId).Returns(path);
         
@@ -58,7 +58,7 @@ public sealed class DictionaryServiceTests
         {
             await using var memoryStream = new MemoryStream();
             await stream.CopyToAsync(memoryStream, TestContext.Current.CancellationToken);
-            Assert.Equal(content, memoryStream.ToArray());
+            Assert.Equal(bytes, memoryStream.ToArray());
         }
         
         Assert.False(File.Exists(path));

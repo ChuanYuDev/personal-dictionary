@@ -39,7 +39,7 @@ public class DictionaryService
             bufferSize: 4096,
             FileOptions.DeleteOnClose);
         
-        _logger.LogInformation("Dictionary backup created for download. DbId: {DbId}", dbId);
+        _logger.LogInformation("Dictionary backup created. DbId: {DbId}", dbId);
 
         return stream;
     }

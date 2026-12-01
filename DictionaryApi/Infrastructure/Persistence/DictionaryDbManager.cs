@@ -78,6 +78,12 @@ public class DictionaryDbManager: IDictionaryDbManager
         }
     }
     
+    public string GetPartialDbPath(Guid dbId)
+    {
+        var directoryPath = CreateDirectory(DbDirectoryName);
+        return Path.Combine(directoryPath, $"{dbId}.db.partial");
+    }
+    
     internal static string GetDbPath(Guid dbId)
     {
         var directoryPath = CreateDirectory(DbDirectoryName);

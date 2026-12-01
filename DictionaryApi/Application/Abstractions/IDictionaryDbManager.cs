@@ -9,4 +9,6 @@ public interface IDictionaryDbManager
     string CreateBackup(Guid dbId);
 
     Task<bool> SaveAsync(Guid dbId, Stream sourceStream);
+
+    string GetPartialDbPath(Guid dbId);
 }

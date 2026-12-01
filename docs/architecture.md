@@ -239,6 +239,38 @@ Remove pronunciation
 
 - **Should we add??**
 
+- Add to `BlobClient.UploadAsync` and `BlobClient.DownloadToAsync`??
+
+## Dictionaries backup
+### Automatic dictionary backup 
+- Backup process
+    - Generate SQLite backup
+    - Use `FileOptions.DeleteOnClose` to delete the backup when uploaded
+    - Upload to Azure storage
+
+- Automatic backup
+    - Single app service instance, single background service worker
+
+    - Every time the dictionary is modified, the background service will schedule the backup process based on `DbId`
+
+### Automatic recovery
+- When the dictionary with `DbId` doesn’t exist in the temporary directory, recover it from azure storage
+
+- Use a lock to avoid multiple devices to download the same dictionary
+    - Use `BlobClient.DownloadToAsync` method
+    - Download to the `Databases` directory as `{dbId}.db.partial`
+
+    - When the download is finished, rename as `{dbId}.db`
+
+### Backup process with status
+- Backup process
+    - Generate SQLite backup
+    - Read Revision
+    - Upload to Azure storage
+    - Update LastSavedRevision
+
+### Multiple backup workers with DbId semaphore
+
 ## Create a new dictionary
 ### Workflow
 - Create a dictionary and download it to local
