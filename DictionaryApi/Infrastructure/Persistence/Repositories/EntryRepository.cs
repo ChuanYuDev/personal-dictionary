@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Application.Abstractions;
 using Application.Dtos;
 using AutoMapper;
@@ -23,20 +24,26 @@ public class EntryRepository: IEntryRepository
     {
         var entries = _context.Entries.AsQueryable();
 
-        var term = entryFilterDto.Term ?? "";
+        var term = entryFilterDto.Term;
+        var wholeWordMatch = entryFilterDto.WholeWordMatch;
 
-        var exactMatch = entryFilterDto.ExactMatch;
-        entries = exactMatch == true
-            ? entries.Where(e => e.Term == term)
-            : entries.Where(e => e.Term.Contains(term));
-        
+        if (term is not null)
+        {
+            if (wholeWordMatch == true)
+            {
+                var pattern = $@"\b{Regex.Escape(term)}\b";
+                entries = entries.Where(e => Regex.IsMatch(e.Term, pattern));
+            }
+            else entries = entries.Where(e => e.Term.Contains(term));
+        }
+
         var isFavorite = entryFilterDto.IsFavorite;
         if (isFavorite == true) entries = entries.Where(e => e.IsFavorite);
 
         var categoryId = entryFilterDto.CategoryId;
         if (categoryId is not null) entries = entries.Where(e => e.CategoryId == categoryId);
         
-        entries = (term == "") && (exactMatch != true) && (isFavorite != true) && (categoryId is null)
+        entries = (term == "") && (wholeWordMatch != true) && (isFavorite != true) && (categoryId is null)
             ? entries.OrderByDescending(e => e.ModifiedAt)
             : entries.OrderBy(e => e.Term).ThenBy(e => e.CategoryId).ThenBy(e => e.PartOfSpeech).ThenBy(e => e.Id);
 

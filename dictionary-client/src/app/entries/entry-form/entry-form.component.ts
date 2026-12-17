@@ -79,7 +79,7 @@ export class EntryFormComponent implements OnInit{
         if (entryDetailsDtoObject) this.formGroup.patchValue(entryDetailsDtoObject);
         
         const entryFilterDto: EntryFilterDto = {
-            exactMatch: true,
+            wholeWordMatch: true,
             paginate: false    
         };
         

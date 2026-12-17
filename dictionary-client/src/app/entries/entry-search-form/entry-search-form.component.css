@@ -7,16 +7,20 @@
     flex-grow: 1;
 }
 
-.exact-container {
+.whole-word-container {
     display: flex;    
     align-items: center;
     column-gap: 8px;
     height: 30px;
 }
 
-.exact-container > input {
+.whole-word-container > input {
     width: 24px;
     height: 24px;
+}
+
+.whole-word-container > label {
+    white-space: nowrap;
 }
 
 .search-row-2 {

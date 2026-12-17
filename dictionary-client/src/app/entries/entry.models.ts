@@ -32,7 +32,7 @@ export interface EntrySearchFilterDto {
     term?: string;
     categoryId?: number;
     isFavorite?: boolean;
-    exactMatch?: boolean;
+    wholeWordMatch?: boolean;
 }
 
 export interface EntryFilterDto extends EntrySearchFilterDto, PaginationDto {

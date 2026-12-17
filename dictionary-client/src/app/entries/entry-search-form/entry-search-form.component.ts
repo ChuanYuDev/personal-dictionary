@@ -28,7 +28,7 @@ export class EntrySearchFormComponent implements OnInit{
         term: new FormControl<string | null>(null),
         categoryId: new FormControl<number | null>(null),
         isFavorite: new FormControl<boolean | null>(null),
-        exactMatch: new FormControl<boolean | null>(null)
+        wholeWordMatch: new FormControl<boolean | null>(null)
     });
     
     private readonly categoryService = inject(CategoryService);
@@ -59,7 +59,7 @@ export class EntrySearchFormComponent implements OnInit{
             term: null,
             categoryId: null,
             isFavorite: null,
-            exactMatch: null
+            wholeWordMatch: null
         };
         
         this.formGroup.patchValue(defaultFormValue);

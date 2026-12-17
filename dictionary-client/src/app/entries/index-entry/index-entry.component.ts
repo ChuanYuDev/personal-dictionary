@@ -40,19 +40,18 @@ export class IndexEntryComponent implements OnInit {
     private readonly router = inject(Router);
     
     ngOnInit(): void {
-        this.activatedRoute.queryParams.subscribe(params => {
-            if (Object.keys(params).length === 0) {
-                const queryString = window.sessionStorage.getItem(this.queryStringKey);
-                
-                if (queryString) {
-                    params = this.router.parseUrl(`/?${queryString}`).queryParams;
-                }
+        let params = this.activatedRoute.snapshot.queryParams;
+        
+        if (Object.keys(params).length === 0) {
+            const queryString = window.sessionStorage.getItem(this.queryStringKey);
+            
+            if (queryString) {
+                params = this.router.parseUrl(`/?${queryString}`).queryParams;
             }
-            
-            this.readValuesFromQueryParams(params);
-            
-            this.filterEntries(true);
-        });
+        }
+        this.readValuesFromQueryParams(params);
+        
+        this.filterEntries(true);
     }
     
     onEntrySearchFilterDtoChange(entrySearchFilterDtoObject: EntrySearchFilterDto) {
@@ -82,8 +81,8 @@ export class IndexEntryComponent implements OnInit {
         const isFavorite = params["isFavorite"];
         if (isFavorite) entrySearchFilterDtoObject.isFavorite = (isFavorite === "true");
         
-        const exactMatch = params["exactMatch"];
-        if (exactMatch) entrySearchFilterDtoObject.exactMatch = (exactMatch === "true");
+        const wholeWordMatch = params["wholeWordMatch"];
+        if (wholeWordMatch) entrySearchFilterDtoObject.wholeWordMatch = (wholeWordMatch === "true");
 
         this.entrySearchFilterDto.set(entrySearchFilterDtoObject);
 
@@ -152,7 +151,7 @@ export class IndexEntryComponent implements OnInit {
 
         if (entryFilterDto.isFavorite) queryStrings.push(`isFavorite=${entryFilterDto.isFavorite}`);
         
-        if (entryFilterDto.exactMatch) queryStrings.push(`exactMatch=${entryFilterDto.exactMatch}`);
+        if (entryFilterDto.wholeWordMatch) queryStrings.push(`wholeWordMatch=${entryFilterDto.wholeWordMatch}`);
 
         if (entryFilterDto.page) queryStrings.push(`page=${entryFilterDto.page}`);
 
